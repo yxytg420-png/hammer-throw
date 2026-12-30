@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>危険なハンマー投げ - Rebuilt v1.6</title>
+<title>危険なハンマー投げ - Rebuilt v1.7</title>
 <style>
 html,body{margin:0;height:100%;background:#202020;color:#eee;font-family:system-ui,-apple-system,"Yu Gothic UI",sans-serif;overflow:hidden}
 #wrap{height:100%;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
@@ -26,19 +26,14 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
  #time{white-space:nowrap}
  #touchPanel{display:flex;flex:0 0 auto;align-items:center;gap:8px;background:#24292e;padding:6px 9px;box-sizing:border-box;user-select:none;-webkit-user-select:none}
  #touchHint{flex:1;color:#e0e5e8;font-size:12px;line-height:1.35;min-width:0}
- #touchButtons{display:flex;gap:8px}
- .throwButton{border:1px solid #75a6d2;border-radius:7px;background:#28659a;color:#fff;font-weight:700;font-size:14px;min-width:108px;min-height:48px;padding:7px;touch-action:none;-webkit-tap-highlight-color:transparent}
- .throwButton[data-state="spin"]{background:#b45f17;border-color:#e8ab5e}
- .throwButton:disabled{background:#39434a;border-color:#52606a;color:#aeb8bf;opacity:1}
- .throwButton:active:not(:disabled){filter:brightness(1.22)}
+ #touchState{font-size:12px;font-weight:700;white-space:nowrap;color:#b5d9f7;padding:4px 0}
  #rotateHint{display:none}
  @media (orientation:portrait){
   #bar{justify-content:center}
   #status{margin-left:0}
   #game{flex:0 0 auto;height:auto;aspect-ratio:2/1}
   #touchPanel{flex-direction:column;align-items:stretch;padding:12px}
-  #touchButtons{order:-1}
-  .throwButton{flex:1;min-height:58px}
+  #touchState{text-align:center}
   #touchHint{text-align:center}
   #rotateHint{display:block;color:#a9bbca;text-align:center;font-size:12px;margin-top:5px}
  }
@@ -48,7 +43,7 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
 <body>
 <div id="wrap">
   <div id="bar">
-    <strong>危険なハンマー投げ Rebuilt v1.6</strong>
+    <strong>危険なハンマー投げ Rebuilt v1.7</strong>
     <button id="restart">やり直し</button>
     <button id="pause">休憩</button>
     <label>ステージ <select id="stage"></select></label>
@@ -58,11 +53,8 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
   </div>
   <canvas id="game"></canvas>
   <div id="touchPanel">
-    <div id="touchHint">指で青い丸をぐるぐる動かして加速。<br>もう一方の指で「投げる」をタップ。<span id="rotateHint">スマホを横向きにすると遊びやすいよ。</span></div>
-    <div id="touchButtons">
-      <button id="throwL" class="throwButton" type="button">左：つなぐ</button>
-      <button id="throwR" class="throwButton" type="button">右：つなぐ</button>
-    </div>
+    <div id="touchHint">画面に指を置く → ぐるぐる回す → 指を離して投げる<span id="rotateHint">スマホを横向きにすると遊びやすいよ。</span></div>
+    <div id="touchState">指を置いて開始</div>
   </div>
 </div>
 <div id="help">マウス移動：青い装置を誘導<br>左/右クリック1回目：鉄球を回す　2回目：投げる<br>青い丸を円を描くように動かすと鉄球が加速<br><span class="kbd">Z</span>/<span class="kbd">X</span>：おまけ</div>
@@ -73,9 +65,9 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
 const C=document.getElementById('game'),ctx=C.getContext('2d');
 const stageSel=document.getElementById('stage'), speedSel=document.getElementById('speed'), soundEl=document.getElementById('sound');
 const timeEl=document.getElementById('time'),msgEl=document.getElementById('msg'),hyun=document.getElementById('hyun'),boom=document.getElementById('boom');
-const throwL=document.getElementById('throwL'),throwR=document.getElementById('throwR');
+const touchState=document.getElementById('touchState');
 const mobileUI=!!window.matchMedia?.('(pointer:coarse), (max-width:760px)').matches;
-let activeTouch=null,soundContext=null;
+let activeTouch=null,activeTouchSide=null,soundContext=null;
 const soundBuffers=new Map();
 function unlockSound(){
  if(!mobileUI||!soundEl.checked)return;
@@ -179,7 +171,7 @@ function build(n){
  throwLine=Math.min(...walls.map(w=>w.x),target.x-target.r)-240;
  throwLine=Math.max(80,throwLine);
  player.x=clampPlayerX(player.x);mouse.x=player.x;
- initSupports();activeTouch=null;msgEl.textContent=mobileUI?'鉄球をつないで開始':'白い領域をクリックで開始'; updateText();
+ initSupports();activeTouch=null;activeTouchSide=null;msgEl.textContent=mobileUI?'画面に指を置いて開始':'白い領域をクリックで開始'; updateText();
 }
 function play(a){
  if(!soundEl.checked)return;
@@ -197,22 +189,16 @@ function pointPlayer(e){
  mouse.x=clampPlayerX((e.clientX-r.left-viewX)/viewScale);
  mouse.y=Math.max(35,Math.min(H-72,(e.clientY-r.top-viewY)/viewScale));
 }
-function touchAction(side){
- unlockSound();
- if(paused||won)return;
- if(!started)clickSide(side);
- clickSide(side);updateTouchControls();
-}
+// Mobile: one finger attaches and steers a ball, then releases it.
 function updateTouchControls(){
- if(!throwL||!throwR)return;
- for(const [side,el] of [['L',throwL],['R',throwR]]){
-  const b=balls.find(b=>b.side===side&&!b.dead),label=side==='L'?'左':'右';
-  const state=started?(b?.state||'idle'):'idle';
-  const name=won?'クリア！':state==='spin'?label+'：投げる':state==='fly'?label+'：飛行中':label+'：つなぐ';
-  if(el.textContent!==name)el.textContent=name;
-  if(el.dataset)el.dataset.state=state;
-  el.disabled=paused||won||state==='fly'&&started;
- }
+ if(!touchState)return;
+ const flying=balls.filter(b=>!b.dead&&b.state==='fly'&&(b.side==='L'||b.side==='R')).length;
+ const text=won?'クリア！':paused?'休憩中':!started?(timeLeft<=0?'画面を触って再挑戦':'指を置いて開始'):
+  activeTouchSide?'指を離すと投げる':flying>=2?'鉄球が戻るまで待ってね':'指を置いて回す';
+ if(touchState.textContent!==text)touchState.textContent=text;
+}
+function cancelTouch(){
+ activeTouch=null;activeTouchSide=null;updateTouchControls();
 }
 C.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'){
@@ -220,28 +206,35 @@ C.addEventListener('pointerdown',e=>{
   e.preventDefault();unlockSound();pointPlayer(e);clickSide(e.button===2?'R':'L');return;
  }
  e.preventDefault();unlockSound();
- if(activeTouch!==null)return;
- if(!started&&!paused&&!won)clickSide('L');
+ if(activeTouch!==null||paused||won)return;
+ if(!started)clickSide('L');
+ if(!started||paused||won)return;
+ pointPlayer(e);
+ const held=balls.find(b=>!b.dead&&b.state==='spin'&&(b.side==='L'||b.side==='R'));
+ const free=['L','R'].find(side=>!balls.some(b=>!b.dead&&b.side===side));
+ activeTouchSide=held?.side||free||null;
+ if(activeTouchSide&&!held)newBall(activeTouchSide);
  activeTouch=e.pointerId;
  try{C.setPointerCapture(e.pointerId);}catch(err){}
- pointPlayer(e);
+ updateTouchControls();
 });
 C.addEventListener('pointermove',e=>{
  if(e.pointerType==='mouse'){pointPlayer(e);return;}
  if(e.pointerId===activeTouch){e.preventDefault();pointPlayer(e);}
 });
-function endTouch(e){if(e.pointerId===activeTouch){activeTouch=null;unlockSound();}}
-C.addEventListener('pointerup',endTouch);
+C.addEventListener('pointerup',e=>{
+ if(e.pointerId!==activeTouch)return;
+ e.preventDefault();unlockSound();
+ const side=activeTouchSide;
+ activeTouch=null;activeTouchSide=null;
+ if(started&&!paused&&!won&&side&&balls.some(b=>!b.dead&&b.side===side&&b.state==='spin'))clickSide(side);
+ updateTouchControls();
+});
+// Cancellation, capture loss, or switching apps must never launch a ball.
+function endTouch(e){if(e.pointerId===activeTouch)cancelTouch();}
 C.addEventListener('pointercancel',endTouch);
 C.addEventListener('lostpointercapture',endTouch);
 C.addEventListener('contextmenu',e=>e.preventDefault());
-for(const [side,el] of [['L',throwL],['R',throwR]]){
- // pointerdown works even while another finger remains on the playfield.
- el.addEventListener('pointerdown',e=>{e.preventDefault();if(!el.disabled)touchAction(side);});
- el.addEventListener('pointerup',unlockSound);
- el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!el.disabled)touchAction(side);}});
- el.addEventListener('contextmenu',e=>e.preventDefault());
-}
 // Only the physical trajectory decides whether a target is hit.
 // Check the short contact line for actual solid wall geometry as a safeguard
 // against numerical corner overlap. No break counter or hidden shield.
@@ -392,15 +385,15 @@ function draw(){
  ctx.fillStyle='#1976d2';ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#063d78';ctx.lineWidth=3;ctx.stroke();
  ctx.restore();
  if(flash>0){ctx.fillStyle='rgba(255,211,123,'+(flash/.13*.12)+')';ctx.fillRect(0,0,W,H);}
- if(!started&&!won){ctx.fillStyle='#0009';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(mobileUI?(timeLeft<=0?'鉄球をつないで再挑戦':'鉄球をつないで開始'):(timeLeft<=0?'クリックで再挑戦':'クリックで開始'),W/2,44)}
+ if(!started&&!won){ctx.fillStyle='#0009';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(mobileUI?(timeLeft<=0?'画面を触って再挑戦':'画面に指を置いて開始'):(timeLeft<=0?'クリックで再挑戦':'クリックで開始'),W/2,44)}
  if(paused){ctx.fillStyle='#0008';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillText('休憩中',W/2,H/2)}
  if(won){ctx.fillStyle='#0007';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.fillText('STAGE CLEAR!',W/2,H/2)}
  ctx.restore();
 }
 function frame(t){let dt=Math.min(.033,(t-last)/1000);last=t;acc+=dt;while(acc>1/120){step(1/120);acc-=1/120}draw();requestAnimationFrame(frame)}
-document.getElementById('restart').onclick=()=>build(+stageSel.value);document.getElementById('pause').onclick=()=>{paused=!paused;document.getElementById('pause').textContent=paused?'再開':'休憩';updateTouchControls()};stageSel.onchange=()=>build(+stageSel.value);
+document.getElementById('restart').onclick=()=>build(+stageSel.value);document.getElementById('pause').onclick=()=>{paused=!paused;if(paused)cancelTouch();document.getElementById('pause').textContent=paused?'再開':'休憩';updateTouchControls()};stageSel.onchange=()=>build(+stageSel.value);
 window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='z'){for(const w of walls)if(w.alive){w.hp=0;w.alive=false;burst(w.x+w.w/2,w.y+w.h/2,320,15)}supportDirty=true;impactEffect(900,true);play(boom)}if(e.key.toLowerCase()==='x'){for(let i=0;i<18;i++){let a=Math.random()*Math.PI*2;balls.push({side:'X'+i,state:'fly',angle:0,radius:0,omega:0,x:player.x,y:player.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420-100,r:8,dead:false,trail:[]})}play(hyun)}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){activeTouch=null;if(started&&!won&&!paused){paused=true;document.getElementById('pause').textContent='再開';updateTouchControls();}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelTouch();if(started&&!won&&!paused){paused=true;document.getElementById('pause').textContent='再開';updateTouchControls();}}});
 window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
 </script>
