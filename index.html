@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>危険なハンマー投げ - Rebuilt v1.7</title>
+<title>危険なハンマー投げ - Rebuilt v1.8</title>
 <style>
 html,body{margin:0;height:100%;background:#202020;color:#eee;font-family:system-ui,-apple-system,"Yu Gothic UI",sans-serif;overflow:hidden}
 #wrap{height:100%;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
@@ -43,7 +43,7 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
 <body>
 <div id="wrap">
   <div id="bar">
-    <strong>危険なハンマー投げ Rebuilt v1.7</strong>
+    <strong>危険なハンマー投げ Rebuilt v1.8</strong>
     <button id="restart">やり直し</button>
     <button id="pause">休憩</button>
     <label>ステージ <select id="stage"></select></label>
@@ -53,11 +53,11 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
   </div>
   <canvas id="game"></canvas>
   <div id="touchPanel">
-    <div id="touchHint">画面に指を置く → ぐるぐる回す → 指を離して投げる<span id="rotateHint">スマホを横向きにすると遊びやすいよ。</span></div>
+    <div id="touchHint">指を置く → 回す → 離して投げる ／ 灰色の鉄材は壊せない<span id="rotateHint">スマホを横向きにすると遊びやすいよ。</span></div>
     <div id="touchState">指を置いて開始</div>
   </div>
 </div>
-<div id="help">マウス移動：青い装置を誘導<br>左/右クリック1回目：鉄球を回す　2回目：投げる<br>青い丸を円を描くように動かすと鉄球が加速<br><span class="kbd">Z</span>/<span class="kbd">X</span>：おまけ</div>
+<div id="help">マウス移動：青い装置を誘導<br>左/右クリック1回目：鉄球を回す　2回目：投げる<br>青い丸を円を描くように動かすと鉄球が加速<br>灰色の鉄材は壊せない<br><span class="kbd">Z</span>/<span class="kbd">X</span>：おまけ</div>
 <audio id="hyun" src="data:audio/wav;base64,UklGRpINAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZmFjdAQAAACNBgAAZGF0YY0GAAByenhwfIaGgYmJiY6IhoOAfXp/d3eAfnB2gYB9iIiLjIuJiISLen2AeoCEe3iCgHyKhIKDgHyDgHtoaW1pZHSAe4+Yk5+lmZeQjpWMgHJzdWdoaG9whYCEkIB4gH19gIR/en+AeH13doCJhIiGcGp0Z2xvenyGi4yLjomEiI6MiIB0bXZiam14fZWUlJeTkIyAhHxwe3RxgoqAgJCMiYyLioVodIBra3JydH6DkJmWmp6ciYqAfnJtcGhtaG5qbXyQn5aUk5+VkHqAe3RmbG5lcWxqfpijlI+Ek5iMdHpveGdsaG96gYyUrbyooJiJcGhkQjxPWlhmX3SQo5GkxLysjoloamRVWFxka2xwgaKuo5yxqJyQkHRtaGlnaWx9d3R1hI6QiY2JkJickIB/gXBydIB/alRLVFpubXqZoK64qbGth3qEb3Z3X11jXWyMlYVxeoyVgImQhImQlIyBcFxbWYCAaXR7fpCHgJGMiJKgnI+LdHRsgHlibGpnfod8iJSJhZujipmTj4eIf3BZSUxncHR6m5CAj5yEeYZ1VltpaoSNorOzq5CAd1taSkVXc4KIj7CztJ2sh3R4fFtOV1tWVG6ClaSeubCzm5ZuYlRwY2Z0dHp7h4aMkYiLhImUgn+MZ3mRu6WMhJCAV1BJYkuLWZuhnJCmhYCspJF9gItbTGNrdnNigo+CgJKPj52ap6KNinpcdFxecG2Kk45xcXtycXicopuWpYyKYEhufZCLlGdhXVdNWXR9l63By6iMYFqRcU1XaoJir5CMYIx/m1F0iLF8aGSGcJCcmW6WmIdWVEpnUGSbtqWXlpFkbX2DdoWlqIx1Y1VPWHqDlqq0pnJobnl6c5CorqeZbVRYSUxllpK5sLagl3lNNC88XH+emaW5tryjfVecnFpMV316WDtYlqu2wL2umnRTPF1qXm6UsKuAZ1Nte52tjKCbjmxTSD9peKm4uKWQXE1EdIVqmbXDr4BkMGBQbY+exJh9fEFdYJ+cr4W3k3JfPm5MkI7ApryddFhKYFeDiLy3oX1IS0J7eKy0yqR0UkZSWHeUvbyvkFk8QGJjjKzErYBfTVdicZCtsK6jdlRITlFqibC5qIdkXUtgbIGox8avmGxHTVBTbZCpta+TlmdmV2Rzf4yTgo2cpIJ6cXpwh3iOaGxgal1te56Zsre8mXhdUUhgZISDkIePdG1njJKhnZyUeGdVYGd0kK7Cr6yaYkE4VlxmapW0sLCitZd8YHhwkHp9fV91dGxkZXuVn6rGo4Rwbmdya3mJd4aQjHVdYIR4gpCVkIyAdXB1cHt8jpajiXZkeWBfVICQnJKJhYxsZHCJfpeTo4BogIBxfHeIeZOQfW1qamiInJykpqmhhHtsWFtUZm19hIyIgIaEgIiGlYeDgX50dGRoaIKDj4qFeHBwfHKAeomMmJaXgYBwgHJ5cnFqcXyJhpCWnJmjjIGAel1Vb21mdoCgnYuEkYB3fHp8f4Z2joF1dX55fZOMgIB6aGVwc4eSm46mlYR1dWhmdHx4g35+eH2AipOcmJuQkHRwYlpidXSEkaablJJ7eH99cHqGep2PiYOCbHBsYXN7gIuPlKGTgIJ4dXRwbHh2dH56iYiGkYeIkIaAeXVrdG1ygIZ/iIqKgoOJhICDfoBycm53dYCLlI2Qk4BxdnSAfIODgHRzeHJ8g4yYpKeik31nVVBXX2d2gI6hpZaQiIV+fHR2d3d0cnR7g4SLjI6WjIB9fH96c3eChoeEg4CAeYB+eoKEfoCAiIZ8fYODg4CDe2xkcHF3gImRlZSLinRvYF1eZ4CHgISRjIyIhoKAiYBvcHdzdHyBi5CMjoyJiIN+gH+DhHp3eH18gomRk4+NioOAfHt9enyGhYB6gICAgIyPiYaKgIB6f3p0dICEgXp9hHlye4SAf4mMjYWGenRocHh3cHqFgYOMiHt7gXx+d3x1dHd9gIF8f4B9foR9en1/f3x4gICAgoaFhH16enZ4gHqAhISIgoCFiomHh4SDenR2dnqEh4yQlo6Hgnp6en6AhoyMhoOAgIeEiImLiHpwc3RyeIKIhoiHhIGAgHt0eHl7en2Afn1+gIJ/en2AfH2BgHR3eHh9iIiEhoN9e3p0dHp3fYeJhIKGgYCGgIKGhHl4fYN9fYGBiIWAgoSEgHqChYaAhYmGg4J+gHt/gHp1gHx4fYeAgIiGiIqHg32AeHR5d3R8gH2BiYB8hoCAhIaBfn99dnkARElTUMwGAAAIAAAAKAAAAB8AAAAVAAAAAQAIAAAAAACgAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAIAAAACAgACAAAAAgACAAICAAADAwMAAwNzAAPDIpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPD7/wCkoKAAgICAAAAA/wAA/wAAAP//AP8AAAD/AP8A//8AAP///wD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAD4+Pj4APj4+AAAAPj4AAAA+PgAAAD4+AD4+Pj4+AAAAPj4+PgA+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4APj4+Pj4AAAA/wAHB/8HBwD/BwcHBwcHBwcHBwD/BwcABwcA+PgAAAD/BwcHB/8HBwcA/wcHBwcHBwD/BwcH+PgHBwf4+AApAP8HBwcH/wcHBwcHBwcA/wcHBwcHBwcABwcHB/j4AP8A/wcHBwcH////////////////////+PgHBwcH+PgAAAD/BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwf4+AAAAP8HBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHB/j4AAAA/wcHB/////8HBwcHBwcHBwcHBwcHB/////8H+PgAAAD/Bwf4AAAA//8HAP//////////Bwf4AAAA///4+AAAAP8H+AD/AP8A/wcAA/v7+wMHB/8H+AD/AP8A//j4AAAA/wf4AAD4AAD/BwAD+/v7AwcH/wf4AAD4AAD/+PgAAAD/B/gA/wD/AP8HAAMDAwMD+Pj/B/gA/wD/AP/4+AAAAP8H+PgAAAD4BwcAAAAAAAAAAAAH+PgAAAD4B/j4AAAA/wcH+Pj4+AcHBwcHBwcHBwcHBwcH+Pj4+AcH+PgAAAD/BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwf4+AAAAP8HBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHB/j4AAAA/wAHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcA+PgAAAD////////////////////////////////////4+AAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wA=" preload="auto"></audio>
 <audio id="boom" src="data:audio/wav;base64,UklGRpgfAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAAABmYWN0BAAAAGUfAABkYXRhZR8AAD0+PkBIV2RobnR3fIOWprCxtbrAxMbFxMPCwsO8ppaTmJ6ioaWrsKikoKSmpqetuLy8vLy8vLy8vLy8vLy8vLy8vLy8w8fI0NDQ0MzIxLmpk4yQqcTMzMO3ssXQ0NDQ0NDQ0NDQ0NDQ0NDQyKvD0NDQsJesxcy0jG5qdISVl5memYBqXXSWqqiWiJWjo5SRlZyfoJ2RgGx0gIh4cW13e3xwZ2Zse4uZkYNwe4GPgHt7jJGPjJCYmZiZoKKorb7GxLq0uMPH0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDNy8nGxsjKztDQ0NDQ0NDQ0NDQzcjBvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8rXhELy8vLy8vLy8vLy8vn7y8vC8vLy+8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLxKLy8vLy+8vLy8Ly8vLy8vZcnN0DM4PT9A0NDQ0NCANC8vL028vLy8Uy8vLzO8vLy8vGovLy8vqLy8vLyIOC8vLy8vLy8vLy8vVS8vLy9uvLy8vLy8vC8vLy8vL7y8vLkvLy/HzNDQ0NDQji8vQMPAvr1kLy8vL7y8vLy8iU10s7y8vLx3XWK8vLy8vLxnLy8vL0u8vLy8vLx3b7y8vLy8vLy8cC8wvLy8vLy8Qi8vgby8vLy8vD0vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8xvLw9Ly8vLy9EvLy8Ly8vL2e8vLy8Si8vLy8vLy88vLxpLy8vLy8vLzxpYS8vLy8vL3KovJwvLy8vL0u8vLy8tC8vL0q8vL3AxMi2QDnQ0NDQ0IEwMDAxMjEvLy8vLy8vLy+7vLwvLy8vLy8vLy8vLy8vLy8vai8vLy8vMjQ4Oz0/Pzo0iNDQxjc7PTw8OoVwOj1AQ0NDQ0Oq0MJDQ0NDQ0NDQ0NDQ0M+ODY0Nzk5ODQwLy8wNDSQ0MufLy8vLy/Q0NDQ0NDEQEA+eNDQ0NDQQ0NDQ0PQ0NDQQ0NDQ0NDztDQV0NDQ0NDkNDQ0NDQnJ/Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NC/xtDQ0NDQ0M6KY4K50NDQtWBDQ1J8qNCsZUNDQ0Ocz9DIm2NDQ0NDQ3SQYkNDQ0Njk7LDxqlwQ0NDQ2aAlFxDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQDo4pNDQUTQvLy8vtcLDxMQvLy8vL3O8iy8vLy8vLy8vTzAvLy8vLy8vLy8vLy8vLy8vLy8vLy8vL6y8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vJ0vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vL059vLyiZC8wfLi8vLy8rX+Gnby8vLy8vJywvLy8vLy8vLyso7y8vLy8YzYvOm2TpZx9Wi8vLy9alWw6Ly8vLy8vLy8vLy8vLy8vL0svLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8wMDM1Oj0+Pj9AQkNDQ0NDQ0NDPjs4OTs8PD0+P0A9PDw9PT09QENDQ0NDQ1taQ0NDQ0NDQ0NDY3NkYJPQ0NDQ0NDQ0NDQ0NDN0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQgEVJZn10RDAxMC8vLy8vNDQwLy8yMjAvLzAxMTAvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy9HTVRYb4acpKSYhnt6g6bL0NDQqYt9irbI0LSHc2Bse4aMiH1wWEZDWHymtK+RZ0dDSnas0NDQxpaEganQ0NDQvJBXQ0NDQ09lcnNtZ2dtcGhfVVRQTENDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0hFQ0NDQ0NDTVRUQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQzYvLy8vLy8vLy8vLy8vL0NDQzYvLy80Q0NDQ0NDQ0uBnIx1Q0NDUpbP0NCugXWAgLy8vLy80NDQ0Ly8vLy8vNDQ0Mu8vLy8vNDQ0NDQvLy8vLzQ0NDQ0Ly8vLzQ0NDQ0NC/vLy8foCDiJR3Ly8vLy8vLy8vLy8vLy8vLy8vQENDQ0NDQzQvLy8vLzpDQ0MvLy8vQ0NDQ0NDQy8vL0NDQ0NCLy8vLy9DQ0NDQzAvOkNDQ0NALy89Q0NDQ0NDLy8vLy87Q0NDQ0M8MD1DQ0NDQ0NDQy8vL0NDQ0NDLy8vMnB0YENDQ0MvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vNkM6Ly8vLy8vPUNDPC8vLy9AQ0NDOC8vLy8vLy8vO0NCLy8vLy8vLy8wLy8vLy8vLy83Q0M3Ly8vLy9hdISk0M28vLzQ0NDQ0NDQ0LzE0NDQ0NC8vLy8vLy8vLy8vLy8vLzC0NDQvLy8vLy8vLy8vLy8vLy8ydC8vLy8vLy8vLy8vLy8wNC5ttC8vLy8vJdbLy8vLy8vLy8vQ0MvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vQ0NDLy8vLy8vQ0NDQ1OowbB6LzxDQ7fQvLy8bi8vRIfQ0Ly8sINKZKnQ0Ly8vKlpW5nQ0NDQ0KGXpbzQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDN0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0MK2o493cHaKiYN0aGRibHyEgHBgZF5QSkdKRDw8SGWlvLzE0MiZf3yIqry8vMbMzMC8vLy/zNDQ0NDQwLy8vLzM0My9vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vNDQ0LyKd4ip0NCvUEMvLy8vLy84QC8vLy8vLy8vLzEvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy9DQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDR1BSQ0MvLy8vLy8vLy8vLy8vL1ZcVEMvLy8vL0RNUEE8R0tDNC8vUHBrUENDQzswOENDQ1pkWkU9Q0NSXV1YRENDOD5DQ0NDPS8vLy80PD85Ly8vLy8vLzYvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLzlPVUhANzNPa6O8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vMDJvLy8vLy8vLy8vJyTpsjQ0L13Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDVHBtRC8vLzpwioBnRC8vN1p1em1UR0FUZGxnUjIvLy8vLy8vLy8vLy8vOU5YNy8vLy8vYJSkmYFaOC9Qk7zAw8XGsJiToLnM0NC0h3VpeH+Dd2hgY3CCmaaztpmDXkUwLy8vLy8vLy8vNDgwR3BOLy8vOUNDQTcvR1RcYG6Asr2ulYN9g46kvMjIxsbHyMbDwcHAv7y8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vsHAvLy8vLy8vLy8vLy8vKNkPjAwLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vL01sZWRbWnGDhHFYTlZ4NUB3oJCC0LSos3pWcGpQQ6mAcGdDQ0RjWtDQpYh7RENDQ0NNqIF2fENKXGp0ztCjj45DQ0NINTxxkLOxhlsvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLzIvLy8vO1JISHKNu1QvLy+8vLy8vF1aXIy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vMPKxcC8vJsvL0ZZQC8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8wLy8vLy8vLy8vLy8vLy8vLzpSRC8vLy8vLy8vL294YC8vLy8vL01md14vLy8vLy8vLz8vLy8vLy8veLzAslNDQ0Nr0NCwgHV5TENDiNDQ0NDQXWNDQ0NDQ0NDQ0NDQ0NDQ0RDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ8zQ0NCSQ0NDULPNw7y8vLy8vLy8vLy8vLybi7y8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLzI0NDQxry8vMjQnkNDQC8vLy9MRENDQzkvLy85Q0NDQ0M3Ly9dmbmCQzo0MYjQ0Ll0Q0RuptDQ0LiJa22T0NDQ0NDQqFhadMPQ0NDQ0NDQ0NDQ0NDQjHuAwNDQ0NDQrJJqRGB+vM3ArYNcQUt5rsnGwaRpRC8vLy9HUDo4QkNUhpByLy8vOEFDQ0NDaGFKQ0NDQ0NFYIOAWENDQ0SAyNDGroiYsMnQ0NDQ0KhsVE5UcI6lzNDQ0NDQ0NDQ0NDQ0NDQ0NDCuNDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQyLy8vLy8vLy8vLy8vLy8vLy8vLxJL0eYvLdqLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy89pLy8vLy8vLy8vLy8vKKMi5SgrLScbjAvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vYKmXZS8vLy8vbJfEw8Czln5aLy8vLy8vLy8vP32JVS8vLy8vLy8vLy8vLy8vLy8vLy9Nkry8vLy8kUcvL1CvvLy8vLy8vMHAxsrHxMPFzNDQ0NDQwKSs0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCOQ0NDQ0NDQz5NVENDQ22pvLy8q2k6Ly8vLy8vUWB4lby8vLy8vLy8vLy8vLy8qFsvLzBXaF5BLy8vL1BXLy8vLy8vMDQwLy8vLy8vNDZhhFUvLy8vL1BdRS8vLy8vLy8vLy8vLy8vLy90Vy8vLzQ9PTcvQ0UvMUBDQ0NDQzk0MTc9Q0ODoYlILy9GfaKxr6amq6ykmZGczsjBvLy8vLxwTEdwvLy8wMzPxrm8vLy8vLy8gC8vV8PJ0NDQ0KiGnNDQ0NDQ0NC30NDQ0NDQ0LOGptDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQgENDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDgaysnVBDQ0NDcrCxoXIyLy8vLzSHs7KMQC8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy80QktgfqSmlmEvLzBwoLytkHRvhomijGQvN0AyTbS9xMfDRC8wN7i8vLzCx9CwiI29vLy8vLzA0M7Jy7y8oC8vOT2M0M++vLzAvMC2rKacfmhXbbO8vJJQL2q8vLy8vJ8vLy8vb7y8vLy8Vy8vdby8vMDIhC8voMrIyM/QkIF3vMDQ0NDQ0L3MzNDQ0NDQ0NDQ0NDQ0NCoREOc0NDQ0HxDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0OW0MB0Q0NDQ4DQ0NDQ0NDIz82sfmQ6Ly86WFg8Ly8vLy8vLy8vLy8vLy8vTl9gMi8vL2i8vLy8bi8vLy8vLy8vLy8vNjk0Ly8vLy8vLy83Ly8vLy8vLy+FxYRWLy82TUwvLy8vLy8/rLy8vHVAPDeUvLy8ztDQ0IOExby8vNDQ0NDQw8PCvLy8q6m8vLy8vLy8vMC8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLVhWZG8vNDQ0NDQvLy8vMbQ0NDQ0NDQ0NDQ0NB3Q0NAOVV0Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDUKPQ0NDQrH6lytDQ0LZ8aW56dGZPOC8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy9aqtC2i3mju8KgXz0yLy8vLzdDQ0A0Ly8vNENDQ0NDdXFlT2JsY0NDQ0NTytDQ0NDQ0MmMW02JxtDQu3xGODRQkrzQ0JxQLy8vltDQ0NDFVmqcvLzEzMi8bC8+ptDMxry4Ly9EvLy8vMXDvLy8vLy8wMnQyp+8vLzE0NDQ0NDQ0NDQ0NDQ0JbQxL/Aw8rQ0NDQ0NDQ0NBVQ0NDQ1DQ0NDEajpDQ7bQ0NDQQ0NDQ0NDRkNDRW2Alqe0usd6Q0NDQ0NDQ0NDQ0NDQ0M6Ly8vQUM4Ly8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vNENDQ0NDQ0NDQ0NDQ0M4Njg7PW3Q0MytLy8vLy8vL4Sdi3Johby8vLy8vLyTPy9Ajby8vHIvLy9Qo7y8vLydMjA8NS+mvLy8xtDQ0NDQ0NDQxby8vLy8vLy8vc7Q0MS8vLy8vLy8vLy8vLy8vLy8vLy80NDQ0NDQ0NDDvMDQ0NDQ0NDQ0NC8dENDQ0NDX3lpRENdptDQ0NDQ0NDMwNDQ0NDQz5aSoNDQ0NDQ0H5GQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDVnd7ZWJVRzovLy8vLy8varzO0K1sQzovLy8vLy8vLy8wND1DQ0NDQ0NDQ0NDQ0NDQzcvLz1qstDJwLy8fC8vLy89dbigaDgvLy8vbqa5fC8vLy8xvLy8vIpIOF28vLy8vLyvdJy8vLy8vLzAxpK8vLy8vLy8vcjEvLy8vLy8REO8vLy8vLzH0NDPwLy8yNDQ0JvQ0NDQ0NDQQkNDgNDQ0Ig7Ly8vN0OEkp9XQ0NAQ0NDQ0NDPC8vL0B0ttDLtmozMDpDQ0NSdmA6QENDRW2Jh2U2Lz1DQ3fQ0NCkWkNUdKfQ0NDQ0G5DQ0Nok3xnNC8vLy8vL0uRll0vLy8vMKy8vLy5US84YYymgD0vLy9UiKjDvLydQC8vPUM8Ly8vLy8vLy8vVLS8lmUvLy8vLzyRvLy8jFY7dLbM0I9dQGCZvLzD0NCgZF+80NDQ0M7ERy8vP8nQ0NDQ0JyCvMzQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NBsPThDgLa6nlRDQ0NDO2ZwXjQvLzRDQ0SQcC80Q0NDQ0NIPC8vL0NKndDQzC8vL0NDQ0NDQy8vMENDQ0NDQy8vOUNDQ1rQ0NDQlE9DQ2yl0NDQ0KNaQ0NBLy8vWJCpxMB1Ty8vLy8vSI68vLy5hD8vLzBwvLy8vLzI0NBkL1O8vMPQ0NDQsHdgccDQ0NDEv2EvLy8vPbK8vLy7gDgvMlCHtLy8hHGCt7y8vNDQvKyzsYpVLy8vL1CjvLy8vMXDvLy8vLy8vLy8vLy8vLy8vLzQ0NDJr10vL36vvLxrLy8vP0NDQy8vLy9HZIeEc2hYaYi/0NDQ0NDQlnx3o9DQ0NCgPz5DQ0NDa4NtVENDQ0NFfZl2Q0NDQ0NDacfQ0JxaQ0NDXIfGuYE8LzhDQ1VnTUNDQ0NDQ0NGZ4B0TENDQ0xkhoBPLy8vL0rFwby8vJMvLy93vLy8vLy8oGRchJy6tqOIYFhufaLF0M/FzNDQ0NDQxsbIybu0vLy8vLyAPC8/jLy8vLy8vEEvLy+WvLy8vKdhbazQ0NDQ0NDQ0Ly8vLy8vLy8vLy8vLy8vLy8vLy8vszQzMjIxcC8oIBvfZmcmIFkSVRkdYmEeUBDPjRSjq2PXjVCQ0M0UHCXxNDQwZh4XT05V2N6e1lDQC8vL0NDQ0NDLy8vMEpDQ0NDQ0NDQ0hDQ0NDQzRAQ0N/0NDQ0NDQ0NDQqFBDQ0M+Q0Ou0NDQuFFDQENwz9DQvLy8vLzQ0NDQ0MK8vMrQ0NDQyLy8vLy8vLy8uHhtjMjQ0NDQxLy8vLy8vLy8vLG8vLy8vLy8vLy8vLy8nHVspby8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vJB9Q0NDNC8vLy8vLy89OjQvLzxDQ0NPQ0NDLy8vL0BDQz0vLy8wcKmGRENDLy8vLy80Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ3ijs3BDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0qw0NDQ0INDQ0NDMC8voLy8wMzIw7y0kUpDQ0NDfcPQ0NDQ0NDO0NC8ppmOjbLQ0NDEvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8v8bMzs/MysbDvLy8vLy8vNDQ0NDQwby8vLy8vLx9X3e8vLy8vLy8hC8vOmy7vLy8vJR0gqfJ0NDQb0NDQS9WbE0vLzxAOi9kkKmYdE4/Oi8vL1RXZG1qcXtxYE9IQ0NDQ0NwrNDQvJNhQ0NOgnRKQ0NDQ0NDQ0lrdG9nYGBhYE59hndKQ0NDcK3Q0NDQ0NDNuKij0NDQxJRwUHK0wdDQ0JAvLy8vLy9cjK3BvLy8vLy8vLy8vIwxLy8vhbLQ0MzAuYVRLy8vlMjAvLy8vMCIbVpGYpa8vMDQ0NDQyLy8xNDQ0NDQ0NC+vLy8zNDQgHiUq6+WPi8vPjAvLy8vLy9DQ0NDOC8vLy85ODAvLy8vLzRDQ0NDLy8vLz04Ly8vLy8vLy8vL0dORjQvTImjmXFmW1BXXVdiia/Q0NC0iXeHs9DQ0NDQkjgvQ0NDQ0NDLy8vLzpDgHhDQ0M3PENDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0M6Ly8vLzA4OC8vLy8vLy8vLy8vLy8vLy8vMC8vLy8vLy8vLy8vLy8vLzdDQC8vLy8vLy8vLy8vLy8vLy8vLy8wYaOXe0hERkxksMq8vMLL0NDQ0NDMvLy8vLy8vMjQw8CGREhUZGh+knQ9Q0N3zsrBvLzMvIB5k7HQ0NDQk22o0NDQ0NDQ0NDDxNDQ0NDQ0NDEo5CmvNDQ0NDQ0MfBvcXQ0NDQ0NDN0NDQ0NDQ0NDQ0NDQyLy8vLzQw4ZUaNDQ0NDQ0MaUhKPQ0NDQ0NDQ0NDQ0NDQ0NC8trDB0NDQxry8vLy8vLy8vLy8wsvNzMfDwMnQ0NDQ0NDQ0MzK0NDQ0NDQyry8vLy8wMjPxLy8vLy8w83OwLy8vLy8vNDQ0NDLvLy8vMnQ0NDGvLy8vL7ExLy8vLy8vLy8xszMvLK8vLzFzcx6Ly8vL1+2rG1DQzgvLy8xQ0NDQ0xfUTgvMTtDQT9Wk7nGy7mdU0JAQFCLsKOTh6jN0NC5fUxDQ0M6SnWWlGVDQ0NDQy8vLzhubVpDQ0MvLzxNSEtccoiPfExDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQDYwLzAwMC8vLy8vLzI0Ly8vLy8vNDw2Ly8vL0cvLy83PUNDPTZxmKKjoZBbSkxsg3RhbZq8vLy8vLi0vL3AvLy8vLy8vLy8vLy8vLy8vLzE0NDQ0NDQ0NDQ0NC8vLy8vLzN0NDQ0NC8vLy80NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCUdmtgboOgztDQ0NC1gGNDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQDEwNEJDQ0NDQ0NDQ0NDQ0NDQ0NCQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0EyLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8wLy8vLy8vLy8vLzg/RDQvLzpsjqm8vLy8vLy8vLy8vLzQ0M3CvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLzH0NDQ0NC8vLy8vLy8ydDQ0NDQ0NDQ0Mi8vLy8vtDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0LaEVlBwiZSMb19QUFpcWFBWYYajq6GKcFlUR0NDQ0NDQ0NDQ1pfUkNDQ0NDQ0NALy89Q0NDQ0NDPi8vLy88Q0NDQ0A3MzhDQ0NDOC8vLy8vLy8vLy8vLy8vMjxANy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLz1DPDYvLy8vLy8vPIy8vLy8sLfDyMjGxMTExMfLz8vGvLy8vM3Q0NDQ0NDQ0NDQ0NDQ0NDMyMzQ0NDQ0NDNvLy8vLzJ0NDQ0NDQ0NDQ0NDQ0NDQv7y8xdDQ0NDQ0NDQxry8yNDQ0NDQ0NDQyLmokIOQjIap0MyoXENDQ0NDaoyjlVxDQ0NDQ0NDMy80PEBAMi8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLzA8PTcvPGiLnHhjSm6cvsGoiHyNwNDQ0NDQ0LGRuby8vLy8vLygq7y8xsvJvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vK+WirG8vLy8vJycrLy8vLx6Mi8vLy8vLy8vLy8vLy8vLy8vLzI7Ny8vLy8vL0BDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQTwzLy8vLy8vNjAvLy8vL0NDQ0NDQTAvLzJDQ0NDPTAwQENDQ0NDQ0NDQ0NDQ0NDQ0NDQzs2QENDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NQV1dIQ0NDQ0NDQ0NDQ0NDQ3SDkKW0o5qRnK+2zdDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0MagfF5USUVPWW10ZE5BQ0NDQ0M6Ly8vLy9Tkqiak2kxLy8vVKC8vKx6Ry8vLy8vLy8vLzxDQ0M4Ly8vLy8vMDQwLy82QENDNC8vLy8vLy8zOi8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLwA=" preload="auto"></audio>
 <script>
@@ -91,6 +91,7 @@ const gravity=430, BALL_RADIUS=15, WALL_STRENGTH=3;
 const SPIN_MAX=3.6, MAX_ORBIT=145, MIN_ORBIT=30;
 const TURN_GAIN=1.45, SWING_DRAG=.28;
 let throwLine=280;
+let currentStage=1,clearDelay=0;
 // The actual change in the player's movement direction feeds angular momentum.
 function releaseSpeed(b){
  return Math.min(740,Math.abs(b.omega)*b.radius*1.45);
@@ -151,21 +152,36 @@ function encloseTarget(){
  rectWall(l,cy-inner,thick,inner*2,2);walls.at(-1).chamber=true;
  rectWall(cx+inner,cy-inner,thick,inner*2,2);walls.at(-1).chamber=true;
 }
+// Fixed steel structural pieces create different physical routes per stage.
+function reinforceStage(n,bx,bw){
+ const normal=walls.filter(w=>!w.chamber&&w.y+w.h<H-48);
+ const roofs=normal.filter(w=>w.w>=70&&w.w>w.h*2).sort((a,b)=>a.y-b.y||b.w-a.w);
+ const pillars=normal.filter(w=>w.h>=65&&w.h>w.w*2);
+ const near=(x)=>pillars.slice().sort((a,b)=>Math.abs(a.x+a.w/2-x)-Math.abs(b.x+b.w/2-x))[0];
+ const chamberRoof=walls.find(w=>w.chamber&&w.y+w.h<target.y&&w.w>w.h);
+ let steel;
+ if(n===2||n===6)steel=near(bx+bw*(n===2?.18:.25));
+ else if(n===3||n===8)steel=chamberRoof;
+ else steel=roofs[0];
+ if(!steel)steel=chamberRoof;
+ if(steel)steel.steel=true;
+}
 function build(n){
+ currentStage=Number(n);clearDelay=0;stageSel.value=String(n);
  balls=[];walls=[];debris=[];sparks=[];shake=0;flash=0;supportDirty=false;won=false;started=false;paused=false;timeLeft=90;document.getElementById('pause').textContent='休憩';player={x:Math.max(85,W*.16),y:H-92,vx:0,vy:0,r:16};mouse={x:player.x,y:player.y};
  const gy=H-42;
  const bx=Math.max(W*.55,430), bw=Math.min(310,W*.36), floorH=16;
  rectWall(bx,gy-floorH,bw,floorH,4);
  const cols=Math.max(3,Math.floor(bw/65)); const cw=bw/cols;
- if(n===1){for(let i=0;i<cols;i++){rectWall(bx+i*cw,gy-150,cw-3,58,2);rectWall(bx+i*cw,gy-88,cw-3,42,2)} rectWall(bx,gy-176,bw,18,3); target={x:bx+bw*.72,y:gy-118,r:10,alive:true}}
- else if(n===2){for(let i=0;i<5;i++)rectWall(bx+i*bw/5,gy-55-i*22,bw/5-4,16,2); rectWall(bx+bw*.18,gy-185,18,138,3);rectWall(bx+bw*.78,gy-185,18,138,3);rectWall(bx+bw*.18,gy-198,bw*.62,16,3);target={x:bx+bw*.48,y:gy-174,r:10,alive:true}}
- else if(n===3){for(let r=0;r<3;r++)for(let i=0;i<4;i++)rectWall(bx+i*bw/4+(r%2)*8,gy-55-r*48,bw/4-12,34,2); target={x:bx+bw*.2,y:gy-135,r:10,alive:true}}
- else if(n===4){rectWall(bx,gy-180,20,136,3);rectWall(bx+bw-20,gy-180,20,136,3);rectWall(bx,gy-198,bw,18,4);for(let i=1;i<4;i++)rectWall(bx+i*bw/4-9,gy-132,18,88,2);rectWall(bx,gy-144,bw,14,3);target={x:bx+bw*.5,y:gy-100,r:10,alive:true}}
- else if(n===5){for(let i=0;i<6;i++){let yy=gy-45-i*27;rectWall(bx+i*12,yy,bw-i*24,15,2)}target={x:bx+bw*.52,y:gy-190,r:10,alive:true}}
- else if(n===6){for(let i=0;i<4;i++){rectWall(bx+i*bw/4,gy-165,bw/4-5,20,3);rectWall(bx+i*bw/4,gy-85,bw/4-5,20,2)} for(let i=0;i<=4;i++)rectWall(bx+i*bw/4-7,gy-165,14,122,2);target={x:bx+bw*.83,y:gy-122,r:10,alive:true}}
- else if(n===7){for(let i=0;i<7;i++){let ang=(i-3)*.19, cx=bx+bw/2+i*4;rectWall(cx-12,gy-70-i*18,24,70+i*12,2)}rectWall(bx+bw*.15,gy-208,bw*.7,16,4);target={x:bx+bw*.5,y:gy-225,r:10,alive:true}}
- else {for(let i=0;i<5;i++){rectWall(bx+i*bw/5,gy-60,bw/5-4,18,2);rectWall(bx+i*bw/5,gy-118,bw/5-4,18,2);rectWall(bx+i*bw/5,gy-176,bw/5-4,18,2)}for(let i=0;i<=5;i++)rectWall(bx+i*bw/5-6,gy-176,12,134,2);rectWall(bx-18,gy-226,bw+36,18,4);target={x:bx+bw*.5,y:gy-205,r:10,alive:true}}
- encloseTarget();
+ if(n===1){for(let i=0;i<cols;i++){rectWall(bx+i*cw,gy-150,cw-3,58,2);rectWall(bx+i*cw,gy-88,cw-3,42,2)} rectWall(bx,gy-176,bw,18,3); target={x:bx+bw*.72,y:gy-70,r:10,alive:true}}
+ else if(n===2){for(let i=0;i<5;i++)rectWall(bx+i*bw/5,gy-55-i*22,bw/5-4,16,2); rectWall(bx+bw*.18,gy-185,18,138,3);rectWall(bx+bw*.78,gy-185,18,138,3);rectWall(bx+bw*.18,gy-198,bw*.62,16,3);target={x:bx+bw*.62,y:gy-74,r:10,alive:true}}
+ else if(n===3){for(let r=0;r<3;r++)for(let i=0;i<4;i++)rectWall(bx+i*bw/4+(r%2)*8,gy-55-r*48,bw/4-12,34,2); target={x:bx+bw*.65,y:gy-70,r:10,alive:true}}
+ else if(n===4){rectWall(bx,gy-180,20,136,3);rectWall(bx+bw-20,gy-180,20,136,3);rectWall(bx,gy-198,bw,18,4);for(let i=1;i<4;i++)rectWall(bx+i*bw/4-9,gy-132,18,88,2);rectWall(bx,gy-144,bw,14,3);target={x:bx+bw*.65,y:gy-77,r:10,alive:true}}
+ else if(n===5){for(let i=0;i<6;i++){let yy=gy-45-i*27;rectWall(bx+i*12,yy,bw-i*24,15,2)}target={x:bx+bw*.62,y:gy-68,r:10,alive:true}}
+ else if(n===6){for(let i=0;i<4;i++){rectWall(bx+i*bw/4,gy-165,bw/4-5,20,3);rectWall(bx+i*bw/4,gy-85,bw/4-5,20,2)} for(let i=0;i<=4;i++)rectWall(bx+i*bw/4-7,gy-165,14,122,2);target={x:bx+bw*.78,y:gy-76,r:10,alive:true}}
+ else if(n===7){for(let i=0;i<7;i++){let ang=(i-3)*.19, cx=bx+bw/2+i*4;rectWall(cx-12,gy-70-i*18,24,70+i*12,2)}rectWall(bx+bw*.15,gy-208,bw*.7,16,4);target={x:bx+bw*.57,y:gy-77,r:10,alive:true}}
+ else {for(let i=0;i<5;i++){rectWall(bx+i*bw/5,gy-60,bw/5-4,18,2);rectWall(bx+i*bw/5,gy-118,bw/5-4,18,2);rectWall(bx+i*bw/5,gy-176,bw/5-4,18,2)}for(let i=0;i<=5;i++)rectWall(bx+i*bw/5-6,gy-176,12,134,2);rectWall(bx-18,gy-226,bw+36,18,4);target={x:bx+bw*.69,y:gy-72,r:10,alive:true}}
+ encloseTarget();reinforceStage(n,bx,bw);
  // Place the boundary 240 logical pixels before the first obstacle.
  // Even a fully extended rotating ball cannot reach that obstacle.
  throwLine=Math.min(...walls.map(w=>w.x),target.x-target.r)-240;
@@ -193,7 +209,7 @@ function pointPlayer(e){
 function updateTouchControls(){
  if(!touchState)return;
  const flying=balls.filter(b=>!b.dead&&b.state==='fly'&&(b.side==='L'||b.side==='R')).length;
- const text=won?'クリア！':paused?'休憩中':!started?(timeLeft<=0?'画面を触って再挑戦':'指を置いて開始'):
+ const text=won?(currentStage===8?'全ステージクリア！':'次のステージへ…'):paused?'休憩中':!started?(timeLeft<=0?'画面を触って再挑戦':'指を置いて開始'):
   activeTouchSide?'指を離すと投げる':flying>=2?'鉄球が戻るまで待ってね':'指を置いて回す';
  if(touchState.textContent!==text)touchState.textContent=text;
 }
@@ -249,11 +265,15 @@ function segmentHitsRect(x0,y0,x1,y1,w){
 function hitTarget(b){
  if(!target||!target.alive||Math.hypot(b.x-target.x,b.y-target.y)>=b.r+target.r)return;
  if(walls.some(w=>w.alive&&segmentHitsRect(b.x,b.y,target.x,target.y,w)))return;
- target.alive=false;won=true;msgEl.textContent='STAGE CLEAR!';
+ target.alive=false;won=true;clearDelay=0;msgEl.textContent=currentStage===8?'ALL STAGES CLEAR!':'STAGE CLEAR!';
  impactEffect(850,true);hitRing(target.x,target.y,850);burst(target.x,target.y,700,36,'#c42e28',b.vx,b.vy);play(boom);
 }
 function damageWall(w,impact,bx,by,vx,vy){
  if(!w.alive||impact<65)return false;
+ if(w.steel){
+  impactEffect(Math.min(500,impact));hitRing(bx,by,Math.min(500,impact));playImpact();
+  return false;
+ }
  w.hp-=Math.max(.3,impact/175);
  const destroyed=w.hp<=0;
  impactEffect(impact,destroyed);hitRing(bx,by,impact);
@@ -277,7 +297,7 @@ function circleRect(b,w){
 // graph, then collapse only pieces that lose all paths to a foundation after damage.
 function initSupports(){
  const gap=43;
- for(const w of walls){w.links=[];w.anchor=w.y+w.h>=H-65;w.unsupported=0;}
+ for(const w of walls){w.links=[];w.anchor=!!w.steel||w.y+w.h>=H-65;w.unsupported=0;}
  for(let i=0;i<walls.length;i++)for(let j=i+1;j<walls.length;j++){
   const a=walls[i],b=walls[j];
   const xo=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
@@ -303,7 +323,7 @@ function markSupports(){
 function groundedCollapse(dt){
  if(supportDirty)markSupports();
  for(const w of walls)if(w.alive){
-  if(w.grounded){w.unsupported=0;continue;}
+  if(w.steel||w.grounded){w.unsupported=0;continue;}
   w.unsupported+=dt;
   // Unsupported sections crumble progressively, rather than all at once.
   if(w.unsupported>.5+.9*(w.hp/w.max)+.35*(H-42-w.y-w.h)/240){
@@ -320,7 +340,12 @@ function updateEffects(dt){
  for(const r of sparks){r.life-=dt;r.r+=r.speed*dt;}
  sparks=sparks.filter(r=>r.life>0);
 }
-function step(dt){if(paused)return;dt*=+speedSel.value;updateEffects(dt);if(!started||won)return;timeLeft-=dt;if(timeLeft<=0){timeLeft=0;started=false;msgEl.textContent='TIME UP — クリックで再挑戦';updateText();return;}
+function step(dt){if(paused)return;const realDt=dt;dt*=+speedSel.value;updateEffects(dt);
+ if(won){
+  if(currentStage<8){clearDelay+=realDt;if(clearDelay>=2){build(currentStage+1);}}
+  return;
+ }
+ if(!started)return;timeLeft-=dt;if(timeLeft<=0){timeLeft=0;started=false;msgEl.textContent='TIME UP — クリックで再挑戦';updateText();return;}
  const prevVx=player.vx,prevVy=player.vy;
  let ax=(clampPlayerX(mouse.x)-player.x)*8-player.vx*4, ay=(mouse.y-player.y)*8-player.vy*4;player.vx+=ax*dt;player.vy+=ay*dt;let sp=Math.hypot(player.vx,player.vy),max=210;if(sp>max){player.vx*=max/sp;player.vy*=max/sp}player.x+=player.vx*dt;player.y+=player.vy*dt;const clampedX=clampPlayerX(player.x);if(clampedX!==player.x)player.vx=0;player.x=clampedX;const clampedY=Math.max(35,Math.min(H-72,player.y));if(clampedY!==player.y)player.vy=0;player.y=clampedY;
  const bodySpeed=Math.hypot(player.vx,player.vy),prevSpeed=Math.hypot(prevVx,prevVy);
@@ -376,7 +401,16 @@ function draw(){
  ctx.strokeStyle='#eee';ctx.lineWidth=1;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H-42);ctx.stroke()}for(let y=0;y<H-42;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
  // A subtle floor tick marks the movement limit, without a large dividing line.
  ctx.save();ctx.strokeStyle='#a3a3a3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(throwLine,H-42);ctx.lineTo(throwLine,H-30);ctx.stroke();ctx.restore();
- for(const w of walls){if(!w.alive)continue;let ratio=Math.max(0,w.hp/w.max);ctx.strokeStyle=ratio>.78?'#0b7d22':ratio>.43?'#699a16':'#997300';if(w.chamber){ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(w.x,w.y,w.w,w.h);ctx.strokeStyle='#ffffff55';ctx.lineWidth=1;ctx.strokeRect(w.x+.5,w.y+.5,w.w-1,w.h-1);}else{ctx.lineWidth=Math.max(4,Math.min(12,Math.min(w.w,w.h)));ctx.strokeRect(w.x+2,w.y+2,w.w-4,w.h-4)}}
+ for(const w of walls){if(!w.alive)continue;
+ if(w.steel){
+  ctx.fillStyle='#606a72';ctx.fillRect(w.x,w.y,w.w,w.h);
+  ctx.strokeStyle='#343b41';ctx.lineWidth=2;ctx.strokeRect(w.x+1,w.y+1,w.w-2,w.h-2);
+  ctx.fillStyle='#aeb7bc';
+  if(w.w>w.h){ctx.fillRect(w.x+4,w.y+3,w.w-8,3);for(let x=w.x+8;x<w.x+w.w-4;x+=22)ctx.fillRect(x,w.y+w.h-6,3,3);}
+  else{ctx.fillRect(w.x+3,w.y+4,3,w.h-8);for(let y=w.y+8;y<w.y+w.h-4;y+=22)ctx.fillRect(w.x+w.w-6,y,3,3);}
+  continue;
+ }
+ let ratio=Math.max(0,w.hp/w.max);ctx.strokeStyle=ratio>.78?'#0b7d22':ratio>.43?'#699a16':'#997300';if(w.chamber){ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(w.x,w.y,w.w,w.h);ctx.strokeStyle='#ffffff55';ctx.lineWidth=1;ctx.strokeRect(w.x+.5,w.y+.5,w.w-1,w.h-1);}else{ctx.lineWidth=Math.max(4,Math.min(12,Math.min(w.w,w.h)));ctx.strokeRect(w.x+2,w.y+2,w.w-4,w.h-4)}}
  if(target&&target.alive){ctx.fillStyle='#d7191c';ctx.beginPath();ctx.arc(target.x,target.y,target.r,0,Math.PI*2);ctx.fill();}
  for(const d of debris){ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.angle||0);ctx.globalAlpha=Math.min(1,d.life*2);ctx.fillStyle=d.color||'#587f57';ctx.fillRect(-d.w/2,-d.h/2,d.w,d.h);ctx.restore();}
  for(const r of sparks){ctx.strokeStyle='rgba(216,145,30,'+(r.life/r.max*.75)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();}
@@ -387,12 +421,13 @@ function draw(){
  if(flash>0){ctx.fillStyle='rgba(255,211,123,'+(flash/.13*.12)+')';ctx.fillRect(0,0,W,H);}
  if(!started&&!won){ctx.fillStyle='#0009';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(mobileUI?(timeLeft<=0?'画面を触って再挑戦':'画面に指を置いて開始'):(timeLeft<=0?'クリックで再挑戦':'クリックで開始'),W/2,44)}
  if(paused){ctx.fillStyle='#0008';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillText('休憩中',W/2,H/2)}
- if(won){ctx.fillStyle='#0007';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.fillText('STAGE CLEAR!',W/2,H/2)}
+ if(won){ctx.fillStyle='#0007';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.fillText(currentStage===8?'ALL STAGES CLEAR!':'STAGE CLEAR!',W/2,H/2);
+ ctx.font='bold 17px sans-serif';ctx.fillText(currentStage===8?'全8ステージクリア！':'次のステージへ…',W/2,H/2+33)}
  ctx.restore();
 }
 function frame(t){let dt=Math.min(.033,(t-last)/1000);last=t;acc+=dt;while(acc>1/120){step(1/120);acc-=1/120}draw();requestAnimationFrame(frame)}
 document.getElementById('restart').onclick=()=>build(+stageSel.value);document.getElementById('pause').onclick=()=>{paused=!paused;if(paused)cancelTouch();document.getElementById('pause').textContent=paused?'再開':'休憩';updateTouchControls()};stageSel.onchange=()=>build(+stageSel.value);
-window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='z'){for(const w of walls)if(w.alive){w.hp=0;w.alive=false;burst(w.x+w.w/2,w.y+w.h/2,320,15)}supportDirty=true;impactEffect(900,true);play(boom)}if(e.key.toLowerCase()==='x'){for(let i=0;i<18;i++){let a=Math.random()*Math.PI*2;balls.push({side:'X'+i,state:'fly',angle:0,radius:0,omega:0,x:player.x,y:player.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420-100,r:8,dead:false,trail:[]})}play(hyun)}});
+window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='z'){for(const w of walls)if(w.alive&&!w.steel){w.hp=0;w.alive=false;burst(w.x+w.w/2,w.y+w.h/2,320,15)}supportDirty=true;impactEffect(900,true);play(boom)}if(e.key.toLowerCase()==='x'){for(let i=0;i<18;i++){let a=Math.random()*Math.PI*2;balls.push({side:'X'+i,state:'fly',angle:0,radius:0,omega:0,x:player.x,y:player.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420-100,r:8,dead:false,trail:[]})}play(hyun)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelTouch();if(started&&!won&&!paused){paused=true;document.getElementById('pause').textContent='再開';updateTouchControls();}}});
 window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
