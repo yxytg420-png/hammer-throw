@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>危険なハンマー投げ - Rebuilt v1.8</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>危険なハンマー投げ - Rebuilt v1.10</title>
 <style>
 html,body{margin:0;height:100%;background:#202020;color:#eee;font-family:system-ui,-apple-system,"Yu Gothic UI",sans-serif;overflow:hidden}
 #wrap{height:100%;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
@@ -14,7 +16,10 @@ button:hover{background:#4a4a4a}
 canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
 #help{position:fixed;left:12px;bottom:12px;background:#000b;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.5;pointer-events:none}
 /* The original PC layout remains unchanged. */
-#touchPanel{display:none}
+#touchPanel,#fullscreen{display:none}
+#fullscreen[hidden]{display:none!important}
+:fullscreen{background:#202020}
+:fullscreen #wrap{height:100%;height:100dvh}
 @media (pointer:coarse), (max-width:760px){
  html,body{overscroll-behavior:none}
  #wrap{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -28,8 +33,18 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
  #touchHint{flex:1;color:#e0e5e8;font-size:12px;line-height:1.35;min-width:0}
  #touchState{font-size:12px;font-weight:700;white-space:nowrap;color:#b5d9f7;padding:4px 0}
  #rotateHint{display:none}
+ @media (orientation:landscape){
+  #wrap{padding-left:0;padding-right:0}
+  #bar{gap:6px;padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left));flex-wrap:nowrap;min-height:32px}
+  #bar button,#bar select{min-height:28px;padding:2px 5px}
+  #touchPanel{display:none}
+  #fullscreen:not([hidden]){display:inline-block;white-space:nowrap}
+  #bar label{gap:2px}
+ }
+ @media (orientation:landscape) and (max-width:530px){#bar{flex-wrap:wrap}}
  @media (orientation:portrait){
   #bar{justify-content:center}
+  #fullscreen:not([hidden]){display:inline-block;white-space:nowrap}
   #status{margin-left:0}
   #game{flex:0 0 auto;height:auto;aspect-ratio:2/1}
   #touchPanel{flex-direction:column;align-items:stretch;padding:12px}
@@ -43,12 +58,13 @@ canvas{display:block;flex:1;min-height:0;width:100%;background:white;cursor:cros
 <body>
 <div id="wrap">
   <div id="bar">
-    <strong>危険なハンマー投げ Rebuilt v1.8</strong>
+    <strong>危険なハンマー投げ Rebuilt v1.10</strong>
     <button id="restart">やり直し</button>
     <button id="pause">休憩</button>
     <label>ステージ <select id="stage"></select></label>
     <label>速度 <select id="speed"><option value="0.65">遅い</option><option value="1" selected>普通</option><option value="1.45">速い</option></select></label>
     <label><input type="checkbox" id="sound" checked> 効果音</label>
+    <button id="fullscreen" hidden aria-label="全画面表示">全画面</button>
     <span id="status"><span id="time">TIME 000</span><span id="msg">白い領域をクリックで開始</span></span>
   </div>
   <canvas id="game"></canvas>
@@ -105,8 +121,8 @@ function updateSwing(b,dt,turn,bodySpeed){
  b.angle+=b.omega*dt;
  b.x=player.x+Math.cos(b.angle)*b.radius;b.y=player.y+Math.sin(b.angle)*b.radius;
 }
-function clampPlayerX(x){return Math.max(24,Math.min(throwLine-player.r,x));}
-let shake=0, flash=0, sparks=[], supportDirty=false, viewScale=1, viewX=0, viewY=0;
+function clampPlayerX(x){return Math.max(24+(mobileUI?Math.min(0,viewLeft):0),Math.min(throwLine-player.r,x));}
+let shake=0, flash=0, sparks=[], supportDirty=false, viewScale=1, viewX=0, viewY=0, viewLeft=0, viewRight=960, viewTop=0, viewBottom=620;
 let audioLast=-Infinity;
 function impactEffect(strength, destroyed=false){
  shake=Math.min(17,Math.max(shake,Math.min(14,strength/85)+(destroyed?4:0)));
@@ -127,7 +143,16 @@ function resize(){
  const r=C.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);
  C.width=Math.round(r.width*dpr);C.height=Math.round(r.height*dpr);
  if(!walls.length){W=mobileUI?960:Math.max(960,r.width);H=mobileUI?480:Math.max(480,r.height);build(+stageSel.value);}
- viewScale=Math.max(.001,Math.min(r.width/W,r.height/H));viewX=(r.width-W*viewScale)/2;viewY=(r.height-H*viewScale)/2;
+ viewScale=Math.max(.001,Math.min(r.width/W,r.height/H));
+ const spareX=Math.max(0,r.width-W*viewScale),spareY=Math.max(0,r.height-H*viewScale);
+ // Keep a uniform scale and the original level geometry. Extra horizontal
+ // space is part of the playfield, mostly on the throwing side.
+ viewX=spareX*(mobileUI?.65:.5);viewY=spareY*(mobileUI?1:.5);
+ viewLeft=mobileUI?-viewX/viewScale:0;
+ viewRight=mobileUI?(r.width-viewX)/viewScale:W;
+ viewTop=mobileUI?-viewY/viewScale:0;
+ viewBottom=mobileUI?(r.height-viewY)/viewScale:H;
+
 }
 function rectWall(x,y,w,h,hp=1){hp*=WALL_STRENGTH;walls.push({x,y,w,h,hp,max:hp,alive:true,grounded:false})}
 // Insert a real room into the existing structure. Keep the rest of each
@@ -152,19 +177,29 @@ function encloseTarget(){
  rectWall(l,cy-inner,thick,inner*2,2);walls.at(-1).chamber=true;
  rectWall(cx+inner,cy-inner,thick,inner*2,2);walls.at(-1).chamber=true;
 }
-// Fixed steel structural pieces create different physical routes per stage.
+// A short steel obstruction occupies only part of an existing beam/pillar.
 function reinforceStage(n,bx,bw){
  const normal=walls.filter(w=>!w.chamber&&w.y+w.h<H-48);
  const roofs=normal.filter(w=>w.w>=70&&w.w>w.h*2).sort((a,b)=>a.y-b.y||b.w-a.w);
  const pillars=normal.filter(w=>w.h>=65&&w.h>w.w*2);
  const near=(x)=>pillars.slice().sort((a,b)=>Math.abs(a.x+a.w/2-x)-Math.abs(b.x+b.w/2-x))[0];
  const chamberRoof=walls.find(w=>w.chamber&&w.y+w.h<target.y&&w.w>w.h);
- let steel;
- if(n===2||n===6)steel=near(bx+bw*(n===2?.18:.25));
- else if(n===3||n===8)steel=chamberRoof;
- else steel=roofs[0];
- if(!steel)steel=chamberRoof;
- if(steel)steel.steel=true;
+ let w;
+ if(n===2||n===6)w=near(bx+bw*(n===2?.18:.25));
+ else if(n===3||n===8)w=chamberRoof;
+ else w=roofs[0];
+ if(!w)w=chamberRoof;
+ if(!w)return;
+ const horizontal=w.w>w.h,total=horizontal?w.w:w.h;
+ const length=Math.min(horizontal?(w.chamber?36:58):48,total-12);
+ const desired=horizontal?(w.chamber?total*.42:target.x-w.x-30):(total*.44);
+ const offset=Math.max(6,Math.min(total-length-6,desired-length/2));
+ // Keep the surrounding sections green and breakable, not steel.
+ const index=walls.indexOf(w);
+ const piece=(start,len,steel=false)=>({...w,
+   x:w.x+(horizontal?start:0),y:w.y+(horizontal?0:start),
+   w:horizontal?len:w.w,h:horizontal?w.h:len,steel});
+ walls.splice(index,1,piece(0,offset),piece(offset,length,true),piece(offset+length,total-offset-length));
 }
 function build(n){
  currentStage=Number(n);clearDelay=0;stageSel.value=String(n);
@@ -362,7 +397,7 @@ function step(dt){if(paused)return;const realDt=dt;dt*=+speedSel.value;updateEff
   const oldX=b.x,oldY=b.y;
   b.x+=b.vx*dt/sub;b.y+=b.vy*dt/sub;
   if(b.y>H-42-b.r){b.y=H-42-b.r;if(b.vy>0)b.vy*=-.38;b.vx*=.87;}
-  if(b.x<-80||b.x>W+80||b.y>H+100){b.dead=true;break;}
+  if(b.x<Math.min(0,viewLeft)-80||b.x>Math.max(W,viewRight)+80||b.y>H+100){b.dead=true;break;}
   for(const w of walls){
    if(!w.alive)continue;const hit=circleRect(b,w);if(!hit)continue;
    const vn=b.vx*hit.nx+b.vy*hit.ny;
@@ -391,14 +426,15 @@ function step(dt){if(paused)return;const realDt=dt;dt*=+speedSel.value;updateEff
  groundedCollapse(dt);updateText();}
 function updateText(){const text='TIME '+String(Math.ceil(timeLeft)).padStart(3,'0');if(timeEl.textContent!==text)timeEl.textContent=text;updateTouchControls();}
 function draw(){
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=mobileUI?'#202020':'#fff';ctx.fillRect(0,0,C.width/dpr,C.height/dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,C.width/dpr,C.height/dpr);
  ctx.setTransform(dpr*viewScale,0,0,dpr*viewScale,viewX*dpr,viewY*dpr);
- ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
- ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ const left=viewLeft,right=viewRight,top=viewTop,bottom=viewBottom,wide=right-left,tall=bottom-top;
+ ctx.save();ctx.beginPath();ctx.rect(left,top,wide,tall);ctx.clip();
+ ctx.fillStyle='#fff';ctx.fillRect(left,top,wide,tall);
  ctx.save();if(shake>.15)ctx.translate((Math.random()-.5)*shake*2,(Math.random()-.5)*shake*1.4);
- ctx.fillStyle='#777';ctx.fillRect(0,H-42,W,42);
+ ctx.fillStyle='#777';ctx.fillRect(left-20,H-42,wide+40,Math.max(42,bottom-(H-42))+25);
  // faint grid / old-school look
- ctx.strokeStyle='#eee';ctx.lineWidth=1;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H-42);ctx.stroke()}for(let y=0;y<H-42;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.strokeStyle='#eee';ctx.lineWidth=1;for(let x=Math.floor(left/40)*40;x<right;x+=40){ctx.beginPath();ctx.moveTo(x,top-20);ctx.lineTo(x,H-42);ctx.stroke()}for(let y=Math.floor(top/40)*40;y<H-42;y+=40){ctx.beginPath();ctx.moveTo(left-20,y);ctx.lineTo(right+20,y);ctx.stroke()}
  // A subtle floor tick marks the movement limit, without a large dividing line.
  ctx.save();ctx.strokeStyle='#a3a3a3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(throwLine,H-42);ctx.lineTo(throwLine,H-30);ctx.stroke();ctx.restore();
  for(const w of walls){if(!w.alive)continue;
@@ -418,17 +454,56 @@ function draw(){
  metal.addColorStop(0,'#e1e5e8');metal.addColorStop(.36,'#929ca3');metal.addColorStop(.72,'#41484e');metal.addColorStop(1,'#202428');ctx.fillStyle=metal;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#242a30';ctx.lineWidth=1;ctx.stroke()}
  ctx.fillStyle='#1976d2';ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#063d78';ctx.lineWidth=3;ctx.stroke();
  ctx.restore();
- if(flash>0){ctx.fillStyle='rgba(255,211,123,'+(flash/.13*.12)+')';ctx.fillRect(0,0,W,H);}
- if(!started&&!won){ctx.fillStyle='#0009';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(mobileUI?(timeLeft<=0?'画面を触って再挑戦':'画面に指を置いて開始'):(timeLeft<=0?'クリックで再挑戦':'クリックで開始'),W/2,44)}
- if(paused){ctx.fillStyle='#0008';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillText('休憩中',W/2,H/2)}
- if(won){ctx.fillStyle='#0007';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.fillText(currentStage===8?'ALL STAGES CLEAR!':'STAGE CLEAR!',W/2,H/2);
- ctx.font='bold 17px sans-serif';ctx.fillText(currentStage===8?'全8ステージクリア！':'次のステージへ…',W/2,H/2+33)}
+ if(flash>0){ctx.fillStyle='rgba(255,211,123,'+(flash/.13*.12)+')';ctx.fillRect(left,top,wide,tall);}
+ if(!started&&!won){ctx.fillStyle='#0009';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(mobileUI?(timeLeft<=0?'画面を触って再挑戦':'画面に指を置いて開始'):(timeLeft<=0?'クリックで再挑戦':'クリックで開始'),(left+right)/2,top+44)}
+ if(mobileUI&&window.matchMedia?.('(orientation:landscape)').matches&&!started&&!won&&!paused){ctx.fillStyle='#555';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('指を置く → 回す → 離して投げる ／ 灰色の鉄材は壊せない',(left+right)/2,top+67)}
+ if(paused){ctx.fillStyle='#0008';ctx.fillRect(left,top,wide,tall);ctx.fillStyle='white';ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillText('休憩中',(left+right)/2,(top+bottom)/2)}
+ if(won){ctx.fillStyle='#0007';ctx.fillRect(left,top,wide,tall);ctx.fillStyle='white';ctx.font='bold 34px sans-serif';ctx.textAlign='center';ctx.fillText(currentStage===8?'ALL STAGES CLEAR!':'STAGE CLEAR!',(left+right)/2,(top+bottom)/2);
+ ctx.font='bold 17px sans-serif';ctx.fillText(currentStage===8?'全8ステージクリア！':'次のステージへ…',(left+right)/2,(top+bottom)/2+33)}
  ctx.restore();
 }
 function frame(t){let dt=Math.min(.033,(t-last)/1000);last=t;acc+=dt;while(acc>1/120){step(1/120);acc-=1/120}draw();requestAnimationFrame(frame)}
 document.getElementById('restart').onclick=()=>build(+stageSel.value);document.getElementById('pause').onclick=()=>{paused=!paused;if(paused)cancelTouch();document.getElementById('pause').textContent=paused?'再開':'休憩';updateTouchControls()};stageSel.onchange=()=>build(+stageSel.value);
 window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='z'){for(const w of walls)if(w.alive&&!w.steel){w.hp=0;w.alive=false;burst(w.x+w.w/2,w.y+w.h/2,320,15)}supportDirty=true;impactEffect(900,true);play(boom)}if(e.key.toLowerCase()==='x'){for(let i=0;i<18;i++){let a=Math.random()*Math.PI*2;balls.push({side:'X'+i,state:'fly',angle:0,radius:0,omega:0,x:player.x,y:player.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420-100,r:8,dead:false,trail:[]})}play(hyun)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelTouch();if(started&&!won&&!paused){paused=true;document.getElementById('pause').textContent='再開';updateTouchControls();}}});
+const fullscreenButton=document.getElementById('fullscreen');
+const root=document.documentElement;
+if(fullscreenButton&&root&&(root.requestFullscreen||root.webkitRequestFullscreen)){
+ fullscreenButton.hidden=false;
+ const isFullscreen=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const portrait=()=>!!window.matchMedia?.('(orientation:portrait)').matches;
+ const orientation=()=>window.screen?.orientation;
+ let locked=false,busy=false;
+ function syncFullscreen(){
+  if(!isFullscreen()&&locked){try{orientation()?.unlock?.()}catch(e){}locked=false;}
+  fullscreenButton.textContent=isFullscreen()?'元に戻す':portrait()?'横画面で開始':'全画面';
+  fullscreenButton.setAttribute('aria-label',isFullscreen()?'全画面を終了':'全画面・横向き表示');
+  resize();
+ }
+ fullscreenButton.onclick=async()=>{
+  if(busy)return;busy=true;cancelTouch();unlockSound();
+  try{
+   if(isFullscreen()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+   else{
+    await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+    if(mobileUI&&isFullscreen()&&orientation()?.lock){
+     try{await orientation().lock('landscape');locked=true;}catch(e){/* browser can deny rotation */}
+    }
+   }
+   syncFullscreen();
+   if(isFullscreen()&&portrait()){
+    const hint=document.getElementById('rotateHint');if(hint)hint.textContent='自動回転できない場合は端末を横向きにしてください。';
+   }
+  }catch(e){
+   fullscreenButton.textContent='全画面不可';fullscreenButton.setAttribute('aria-label','このブラウザでは全画面表示できません');
+   const hint=document.getElementById('rotateHint');if(hint)hint.textContent='端末を横向きにして遊んでください。';
+  }finally{busy=false;}
+ };
+ document.addEventListener('fullscreenchange',syncFullscreen);
+ document.addEventListener('webkitfullscreenchange',syncFullscreen);
+ window.addEventListener('orientationchange',syncFullscreen);
+ syncFullscreen();
+}
 window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
 </script>
